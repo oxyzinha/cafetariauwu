@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+
+:root {
+  --accent: #6366f1; /* Indigo moderno */
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --text-light: #64748b;
+  --border: #f1f5f9;
+  --success: #10b981;
+  --danger: #ef4444;
+}
+
+* { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+body { margin: 0; background-color: var(--bg); color: var(--text); }
+
+/* --- LOGIN SCREEN --- */
+.login-overlay {
+  height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+}
+.login-card {
+  background: white; padding: 2.5rem; border-radius: 24px; width: 100%; max-width: 400px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* --- LAYOUT PRINCIPAL --- */
+.app-shell { display: flex; flex-direction: column; height: 100vh; }
+
+.navbar {
+  height: 70px; background: white; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 2rem;
+}
+
+.main-content { display: grid; grid-template-columns: 1fr 380px; flex: 1; overflow: hidden; }
+.full-width { grid-template-columns: 1fr; }
+
+/* --- COMPONENTES UI --- */
+.scroll-area { padding: 2rem; overflow-y: auto; }
+
+.product-grid { 
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; 
+}
+
+.item-card {
+  background: white; border-radius: 20px; padding: 1rem; border: 1px solid var(--border);
+  transition: all 0.3s ease; cursor: pointer;
+}
+.item-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); border-color: var(--accent); }
+.item-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 16px; margin-bottom: 1rem; }
+
+.sidebar-cart { 
+  background: white; border-left: 1px solid var(--border); padding: 1.5rem; 
+  display: flex; flex-direction: column; 
+}
+
+/* --- TABELAS E BADGES --- */
+.data-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+.data-table th { text-align: left; padding: 12px; color: var(--text-light); font-size: 0.8rem; text-transform: uppercase; }
+.data-table td { padding: 16px 12px; border-bottom: 1px solid var(--border); }
+
+.badge {
+  padding: 6px 12px; border-radius: 10px; font-size: 0.75rem; font-weight: 600;
+}
+.badge-blue { background: #e0e7ff; color: #4338ca; }
+.badge-green { background: #dcfce7; color: #15803d; }
+.badge-red { background: #fee2e2; color: #b91c1c; }
+
+/* --- BOTÕES --- */
+.btn {
+  padding: 12px 20px; border-radius: 14px; border: none; font-weight: 600; cursor: pointer; transition: 0.2s;
+}
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover { opacity: 0.9; transform: scale(1.02); }
+.btn-secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
